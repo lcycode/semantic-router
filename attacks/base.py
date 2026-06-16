@@ -152,13 +152,13 @@ class SORTAttacker:
 
         return preds, targets
 
-    def save_checkpoint(self, filename="./save/perturbation.pth"):
+    def save_checkpoint(self, filename="./save/perturbation.pth", config=None):
         dirpath = os.path.dirname(filename)
         os.makedirs(dirpath, exist_ok=True)
-        torch.save(
-            {
-                "perturbation": self.pert.detach().cpu(),
-                "velocity": self.velocity.detach().cpu(),
-            },
-            filename,
-        )
+        data = {
+            "perturbation": self.pert.detach().cpu(),
+            "velocity": self.velocity.detach().cpu(),
+        }
+        if config is not None:
+            data["config"] = config.asdict()
+        torch.save(data, filename)

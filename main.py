@@ -1,4 +1,5 @@
 import os
+import random
 
 import torch
 from torch.utils.data import DataLoader, Subset
@@ -54,12 +55,13 @@ def main():
                 loss = attacker.train_step(dataloader)
                 pbar.set_postfix({"loss": f"{loss['loss']:.2f}", "ce": f"{loss['ce_loss']:.2f}", "margin": f"{loss['margin_loss']:.2f}"})
                 if i % 100 == 0:
-                    attacker.save_checkpoint(f"{cfg.save_dir}/{str(i)}.pth")
+                    attacker.save_checkpoint(f"{cfg.save_dir}/{str(i)}.pth", cfg)
     finally:
-        attacker.save_checkpoint(f"{cfg.save_dir}/perturbation.pth")
+        attacker.save_checkpoint(f"{cfg.save_dir}/perturbation.pth", cfg)
 
 
 if __name__ == "__main__":
+    random.seed(42)
     torch.manual_seed(42)
     os.environ["TOKENIZERS_PARALLELISM"] = "false"
     main()

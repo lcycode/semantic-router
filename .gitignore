@@ -1,5 +1,4 @@
 # Data and checkpoints
-data/
 save/
 
 # Python
@@ -27,3 +26,8 @@ swanlog/
 *.pth
 *.pt
 outputs/
+data
+
+# Allow examples data and perturbation
+!examples/data/
+!examples/**/*.pth

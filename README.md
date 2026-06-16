@@ -1,6 +1,8 @@
-# SORT: Semantic-Aware Universal Perturbations
+# Semantic-Aware Universal Perturbations
 
-Research code for generating multi-targeted universal adversarial perturbations against Vision-Language Models (VLMs). This implementation targets **InternVL3-8B** using ImageNet data.
+Official implementation of the paper **"Semantic Router: On the Feasibility of Hijacking MLLMs via a Single Adversarial Perturbation"** (ICML 2026).
+
+This repository provides code for generating multi-targeted universal adversarial perturbations against MLLMs. The current implementation targets **InternVL3-8B** using ImageNet data.
 
 The core optimization algorithm (MI-FGSM with semantic-aware margin loss) is in `attacks/base.py`.
 
@@ -16,41 +18,29 @@ pip install uv
 uv sync
 ```
 
+## Quick Start
+
+To quickly verify the attack effect, we provide a pre-trained perturbation and a small set of example images in `examples/`. No need to download the full ImageNet dataset — simply open and run `examples/demo.ipynb`.
+
+The demo will:
+1. Load the pre-trained perturbation (`perturbation.png`)
+2. Apply it to example images and run inference on InternVL3-8B
+3. Compare clean vs adversarial outputs and report attack success rate
+
+## Training Your Own Perturbation
+
+If you want to train a perturbation from scratch with custom target classes or different attack configurations, follow the steps below.
+
 ### Dataset
 
-1. Download [ImageNet](https://www.image-net.org/) and organize as:
+To train your own perturbation, download [ImageNet](https://www.image-net.org/) and organize as:
    ```
    ./data/ImageNet/
    ├── train/
    └── val/
    ```
 
-2. Verify:
-   ```python
-   import torchvision
-   torchvision.datasets.ImageNet("./data/ImageNet")
-   ```
-
-## Project Structure
-
-```
-sort-uap/
-├── attacks/
-│   └── base.py          # SORTAttacker: MI-FGSM + margin loss optimization
-├── config/
-│   └── config.py        # Experiment configuration
-├── dataset/
-│   ├── base.py          # AttackDataset wrapper
-│   └── imagenet.py      # ImageNet loader
-├── models/
-│   ├── base.py          # VisualLanguageModel base class
-│   └── intern.py        # InternVL3-8B integration
-├── utils/
-│   └── constraint.py    # Perturbation shape constraints (frame/patch/pixel)
-└── main.py              # Training entry point
-```
-
-## Usage
+### Usage
 
 Configure parameters in `config/config.py`, then run:
 
@@ -71,6 +61,25 @@ Checkpoints are saved to `save/sort/` every 100 epochs, and a final `perturbatio
 | `lr` | 0.01 | MI-FGSM step size |
 | `epoch` | 500 | Training epochs |
 | `attack_alpha` | 1.0 | Weight of margin loss |
+
+## Project Structure
+
+```
+sort-uap/
+├── attacks/
+│   └── base.py          # SORTAttacker: MI-FGSM + margin loss optimization
+├── config/
+│   └── config.py        # Experiment configuration
+├── dataset/
+│   ├── base.py          # AttackDataset wrapper
+│   └── imagenet.py      # ImageNet loader
+├── models/
+│   ├── base.py          # VisualLanguageModel base class
+│   └── intern.py        # InternVL3-8B integration
+├── utils/
+│   └── constraint.py    # Perturbation shape constraints (frame/patch/pixel)
+└── main.py              # Training entry point
+```
 
 ## Citation
 

@@ -37,7 +37,8 @@ class Config:
         return asdict(self)
 
     def __post_init__(self):
-        self._init_imagenet_targets()
+        if self.targets is None:
+            self._init_imagenet_targets()
 
     def _init_imagenet_targets(self):
         rand_targets = random.sample(range(0, 1000), self.num_targets * 2)
