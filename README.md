@@ -81,15 +81,19 @@ sort-uap/
 └── main.py              # Training entry point
 ```
 
+## About RIST Dataset
+In this paper, we annotate a fine-grained semantic dataset, named Real Image Sequence Trajectories (RIST), you can access this dataset via [RIST](https://huggingface.co/datasets/lcycode/rist).
+
+
 ## Citation
 
 If you find this work useful, please cite:
 
 ```bibtex
 @inproceedings{
-anonymous2026semantic,
+li2026semantic,
 title={Semantic Router: On the Feasibility of Hijacking {MLLM}s via a Single Adversarial Perturbation},
-author={Anonymous},
+author={Changyue Li and Jiaying Li and Youliang Yuan and Jiaming He and Zhicong Huang and Pinjia He},
 booktitle={Forty-third International Conference on Machine Learning},
 year={2026},
 url={https://openreview.net/forum?id=FjWZrbabBX}
